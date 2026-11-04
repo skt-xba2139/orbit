@@ -68,7 +68,13 @@ Pelayar tak benarkan bunyi sebelum skrin disentuh. Jadi di **semua peranti** (iP
 - Beberapa saat kemudian, jari kecil (telefon dan tablet) atau kursor (komputer) muncul di bawah tanda, bergerak, menekan dan memancarkan riak, lalu berulang perlahan. Ini untuk menunjukkan guru perlu ketuk atau klik. Tiada tulisan.
 - Di komputer, menekan mana-mana kekunci pun boleh (selain Ctrl, Alt, Tab, Esc dan F1 hingga F12).
 - Skrin tanda hanya keluar sekali setiap kali ORBIT dibuka baru (sesi). Kalau ORBIT hanya dibawa balik dari latar belakang atau dimuat semula, ia terus ke portal. Tutup aplikasi sepenuhnya untuk lihat lagi.
-- Bila intro habis dan portal dibuka: logo intro terbang perlahan ke tempatnya di bar atas, cahaya lembut menyala dan pudar di tengah skrin, dan logo bar atas berkerlip dengan satu cincin riak bila ia mendarat. Kalau intro dilangkau awal (sebelum logo siap dilukis), portal dibuka dengan pudar biasa.
+- Bila intro habis dan portal dibuka (kira-kira dua saat):
+  1. Logo mengecas: ia membesar sedikit dan menyala, orbitnya memecut.
+  2. Logo dilancarkan ke tempatnya di bar atas, dengan gema bayang di belakangnya. Dua cincin cahaya (biru dan merah jambu) memancar dari tempat logo tadi.
+  3. Satu gelombang cahaya lembut merebak ke seluruh skrin. Setiap bahagian portal muncul bila gelombang itu tiba, jadi yang dekat dengan logo muncul dahulu dan yang jauh kemudian.
+  4. Bar atas turun, dan bar bawah di telefon naik. Di komputer latar mengendap dari sedikit dekat.
+  5. Logo mendarat di bar atas: ia berkerlip, ada satu cincin riak, dan satu kilau melintasi bar atas.
+  Kalau intro dilangkau awal (sebelum logo siap dilukis), portal dibuka dengan pudar biasa.
 - Suis senyap di tepi iPhone tetap mematikan bunyi laman web. Itu tetapan telefon.
 
 ### Cepat dibuka dan luar talian
