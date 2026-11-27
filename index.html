@@ -5021,7 +5021,7 @@ function syncInstall(){const b=document.getElementById('ftInstall'); if(b) b.tex
 addEventListener('beforeinstallprompt',e=>{e.preventDefault(); installEv=e; if(modOpen==='install') renderInstall()});
 addEventListener('appinstalled',()=>{installEv=null; syncInstall(); toast('ORBIT sudah dipasang.')});
 /* ---- Kod QR (perpustakaan qrcode-generator MIT, assets/qr.js, dimuat HANYA bila diperlukan) ---- */
-const siteUrl=()=>{try{const u=new URL('./',location.href); if(/^https?:$/.test(u.protocol)&&!/^(localhost|127\.|\[::1\])/.test(u.hostname)) return u.href}catch(e){} return 'https://skt-xba2139.github.io/orbit/'};
+const siteUrl=()=>{try{const u=new URL('./',location.href); if(/^https?:$/.test(u.protocol)&&!/^(localhost|127\.|\[::1\])/.test(u.hostname)) return u.href}catch(e){} return 'https://orbit-skt.org/'};
 let qrLoad=null;
 function qrLib(){
   return qrLoad||(qrLoad=new Promise((res,rej)=>{
@@ -5091,12 +5091,12 @@ const igHome=()=>{
   }
   return igPhone(-30,206)+g;
 };
-const igWin=()=>igR(10,10,280,152,10,igD)+igR(20,16,86,16,6)+igT(30,27,7,'ORBIT')+'<rect x="11" y="36" width="278" height="26" fill="rgba(255,255,255,.035)"/><circle cx="26" cy="49" r="3.4" fill="rgba(255,255,255,.22)"/><circle cx="39" cy="49" r="3.4" fill="rgba(255,255,255,.22)"/>'+igR(54,41,220,16,8)+igT(64,52,7,'skt-xba2139.github.io/orbit')+igBars(24,76);
-const igBar=(dots)=>igPhone(8,210)+igT(80,34,6.5,'10:24')+igR(76,40,122,18,9)+igT(86,52,6.8,'skt-xba2139.github.io')+dots+igBars(80,76);
+const igWin=()=>igR(10,10,280,152,10,igD)+igR(20,16,86,16,6)+igT(30,27,7,'ORBIT')+'<rect x="11" y="36" width="278" height="26" fill="rgba(255,255,255,.035)"/><circle cx="26" cy="49" r="3.4" fill="rgba(255,255,255,.22)"/><circle cx="39" cy="49" r="3.4" fill="rgba(255,255,255,.22)"/>'+igR(54,41,220,16,8)+igT(64,52,7,'orbit-skt.org/orbit')+igBars(24,76);
+const igBar=(dots)=>igPhone(8,210)+igT(80,34,6.5,'10:24')+igR(76,40,122,18,9)+igT(86,52,6.8,'orbit-skt.org')+dots+igBars(80,76);
 const IG_FIG={
   pc:()=>[
     [igFig(igWin()+igHL(250,42,22,14,7)+igInst(261,49)+igHit(261,49,13),'Ikon Pasang di hujung bar alamat'),'Klik ikon <b>Pasang</b> di hujung bar alamat.'],
-    [igFig(igWin()+igInst(261,49,igK)+igR(148,62,132,96,10,igS,igHi)+igLogo(170,88,.9)+igT(188,86,8,'Pasang ORBIT?','#fff','start',600)+igT(188,97,6,'skt-xba2139.github.io')+igR(156,128,52,18,9)+igT(182,140,7,'Batal',igK,'middle')+igR(214,128,58,18,9,'url(#igg)','none')+igT(243,140,7.4,'Pasang','#fff','middle',700)+igHit(243,137,16),'Tekan butang Pasang'),'Tekan <b>Pasang</b>.'],
+    [igFig(igWin()+igInst(261,49,igK)+igR(148,62,132,96,10,igS,igHi)+igLogo(170,88,.9)+igT(188,86,8,'Pasang ORBIT?','#fff','start',600)+igT(188,97,6,'orbit-skt.org')+igR(156,128,52,18,9)+igT(182,140,7,'Batal',igK,'middle')+igR(214,128,58,18,9,'url(#igg)','none')+igT(243,140,7.4,'Pasang','#fff','middle',700)+igHit(243,137,16),'Tekan butang Pasang'),'Tekan <b>Pasang</b>.'],
     [igFig(igR(52,12,196,112,10,igD)+'<rect x="53" y="13" width="194" height="15" rx="9" fill="rgba(255,255,255,.05)"/>'+igLogo(150,70,1.9)+igT(150,108,9,'ORBIT','#fff','middle',700)+igR(40,136,220,26,11,'rgba(255,255,255,.06)')+igLogo(150,149,.6)+igHit(150,149,14),'ORBIT terbuka dalam tetingkap sendiri'),'ORBIT akan terbuka dalam tetingkap sendiri.']
   ],
   and:()=>[
@@ -5106,9 +5106,9 @@ const IG_FIG={
     [igFig(igHome(),'Ikon ORBIT di skrin utama'),'Ikon ORBIT sudah ada di skrin utama.']
   ],
   ios:()=>[
-    [igFig(igPhone(-52,214)+igBars(80,60)+igR(78,124,144,17,8.5)+igT(150,135.5,6.6,'skt-xba2139.github.io',igK,'middle')+igG(94,152,'<path d="M2 -5l-5 5 5 5"/>',igK)+igG(120,152,'<path d="M-2 -5l5 5-5 5"/>','rgba(255,255,255,.3)')+igHL(137,142,26,20,8)+igShare(150,152,'var(--cy)')+igHit(150,152,14)+igG(182,152,'<path d="M-6 -4.5h5.5a2 2 0 0 1 2 2v7.5h-5.5a2 2 0 0 0-2 2zM6 -4.5h-5"/>',igK)+igG(208,152,'<rect x="-5.5" y="-5" width="8" height="8" rx="1.5"/><path d="M-3 5h8v-8"/>',igK),'Ikon Kongsi pada bar Safari'),'Ketik butang <b>Kongsi</b> di bawah skrin Safari.'],
-    [igFig(igPhone(-52,214)+igBars(80,50)+igR(72,28,156,134,16,igS,igHi)+'<rect x="138" y="33" width="24" height="3" rx="1.5" fill="rgba(255,255,255,.22)"/>'+igLogo(92,54,.8)+igT(108,52,7.6,'ORBIT','#fff','start',600)+igT(108,62,5.8,'skt-xba2139.github.io')+igT(88,86,7.2,'Salin')+igT(88,104,7.2,'Tambah ke Penanda')+igHL(76,110,148,18,6)+igPlus(90,119,'var(--cy)')+igT(104,122,7.4,'Tambah ke Skrin Utama','#fff','start',600)+igHit(90,119,11)+igT(88,142,7.2,'Cetak'),'Pilih Tambah ke Skrin Utama'),'Pilih <b>Tambah ke Skrin Utama</b>.'],
-    [igFig(igPhone(-52,214)+igR(72,20,156,142,16,igS,igHi)+igT(84,43,6.6,'Batal')+igT(143,43,6.1,'Tambah ke Skrin Utama','#fff','middle',600)+igHL(188,33,36,18,9)+igT(206,45,7,'Tambah','var(--cy)','middle',700)+igHit(206,42,15)+igR(82,62,136,36,10)+igLogo(100,80,.95)+igT(118,78,8.4,'ORBIT','#fff','start',600)+igT(118,90,5.8,'skt-xba2139.github.io')+igT(150,118,5.8,'Ikon ini akan ditambah ke skrin utama anda',igK,'middle'),'Ketik Tambah'),'Ketik <b>Tambah</b>.'],
+    [igFig(igPhone(-52,214)+igBars(80,60)+igR(78,124,144,17,8.5)+igT(150,135.5,6.6,'orbit-skt.org',igK,'middle')+igG(94,152,'<path d="M2 -5l-5 5 5 5"/>',igK)+igG(120,152,'<path d="M-2 -5l5 5-5 5"/>','rgba(255,255,255,.3)')+igHL(137,142,26,20,8)+igShare(150,152,'var(--cy)')+igHit(150,152,14)+igG(182,152,'<path d="M-6 -4.5h5.5a2 2 0 0 1 2 2v7.5h-5.5a2 2 0 0 0-2 2zM6 -4.5h-5"/>',igK)+igG(208,152,'<rect x="-5.5" y="-5" width="8" height="8" rx="1.5"/><path d="M-3 5h8v-8"/>',igK),'Ikon Kongsi pada bar Safari'),'Ketik butang <b>Kongsi</b> di bawah skrin Safari.'],
+    [igFig(igPhone(-52,214)+igBars(80,50)+igR(72,28,156,134,16,igS,igHi)+'<rect x="138" y="33" width="24" height="3" rx="1.5" fill="rgba(255,255,255,.22)"/>'+igLogo(92,54,.8)+igT(108,52,7.6,'ORBIT','#fff','start',600)+igT(108,62,5.8,'orbit-skt.org')+igT(88,86,7.2,'Salin')+igT(88,104,7.2,'Tambah ke Penanda')+igHL(76,110,148,18,6)+igPlus(90,119,'var(--cy)')+igT(104,122,7.4,'Tambah ke Skrin Utama','#fff','start',600)+igHit(90,119,11)+igT(88,142,7.2,'Cetak'),'Pilih Tambah ke Skrin Utama'),'Pilih <b>Tambah ke Skrin Utama</b>.'],
+    [igFig(igPhone(-52,214)+igR(72,20,156,142,16,igS,igHi)+igT(84,43,6.6,'Batal')+igT(143,43,6.1,'Tambah ke Skrin Utama','#fff','middle',600)+igHL(188,33,36,18,9)+igT(206,45,7,'Tambah','var(--cy)','middle',700)+igHit(206,42,15)+igR(82,62,136,36,10)+igLogo(100,80,.95)+igT(118,78,8.4,'ORBIT','#fff','start',600)+igT(118,90,5.8,'orbit-skt.org')+igT(150,118,5.8,'Ikon ini akan ditambah ke skrin utama anda',igK,'middle'),'Ketik Tambah'),'Ketik <b>Tambah</b>.'],
     [igFig(igHome(),'Ikon ORBIT di skrin utama'),'Ikon ORBIT sudah ada di skrin utama.']
   ]
 };

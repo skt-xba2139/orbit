@@ -5,7 +5,7 @@
 # dengan menanam logo dari folder assets\ ke dalam HTML sebagai data URI,
 # dan alamat pelayan data daripada orbit.config.json ("api").
 #
-# Alamat laman ialah https://<akaun>.github.io/orbit/ (tanpa nama fail). orbit.html hanyalah pengalih kecil
+# Alamat laman ialah https://orbit-skt.org/ (domain sendiri; alamat lama https://<akaun>.github.io/orbit/ dialihkan ke sini). orbit.html hanyalah pengalih kecil
 # supaya pautan lama ".../orbit.html" tetap berfungsi dan bar alamat bertukar kepada alamat pendek.
 #
 #   .\build.ps1            (logo sebagai fail luar assets\; lalai)

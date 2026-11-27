@@ -7,7 +7,7 @@ Tidak boleh disalin, diubah atau diedar semula tanpa izin bertulis daripada pemi
 
 ## Cara buka
 
-Buka `index.html` dalam Chrome, Edge atau Safari. Satu fail sahaja, tak perlu pelayan. Alamat penuh laman: `https://skt-xba2139.github.io/orbit/`
+Buka `index.html` dalam Chrome, Edge atau Safari. Satu fail sahaja, tak perlu pelayan. Alamat penuh laman: `https://orbit-skt.org/`
 
 ### Pasang di telefon atau komputer
 
