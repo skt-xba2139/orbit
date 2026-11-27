@@ -2498,7 +2498,12 @@ const saveNotices=()=>store.set('notices',NOTICES);
    Gambar dikecilkan semasa muat naik (JPEG, paling banyak CT_IMG aksara) supaya data kongsi dan storan pelayar kekal ringan. */
 const CT_KIND={myipo:{n:'MyIPO',h:265},hakcipta:{n:'Hak Cipta',h:192},tm:{n:'Cap Dagangan',h:328},anugerah:{n:'Anugerah',h:38},iktiraf:{n:'Pengiktirafan',h:152}};
 const CT_MAXN=12, CT_IMG=300000, CT_TOTAL=3200000;
-const validCert=u=>typeof u==='string'&&u.length<=CT_IMG+2000&&/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(u);
+/* Gambar yang dipindahkan ke Drive (folder galeri): pautan lh3 pendek menggantikan data base64 yang besar, jadi data kongsi kecil dan ORBIT cepat dibuka.
+   -rw = hidang sebagai WebP (lebih kecil, kekal lutsinar); #a = gambar asal lutsinar (PNG/WebP). */
+const DRV_RE=/^https:\/\/lh3\.googleusercontent\.com\/d\/[\w-]{10,80}=w\d{2,4}-rw(?:#a)?$/;
+const isDrv=s=>typeof s==='string'&&DRV_RE.test(s);
+const isB64Img=s=>typeof s==='string'&&/^data:image\/(?:jpeg|png|webp);base64,/.test(s);
+const validCert=u=>isDrv(u)||(typeof u==='string'&&u.length<=CT_IMG+2000&&/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(u));
 const cleanCert=(o,i)=>{
   o=o||{}; const u=String(o.url||'').trim();
   return {
@@ -3212,7 +3217,7 @@ document.addEventListener('submit',e=>{if(e.target.id==='aeForm'){e.preventDefau
 
 /* ---------- Warga & penyelaras: data dan simpanan ---------- */
 const HUES=[262,192,328,36,152,214,20,285];
-const validPhoto=s=>typeof s==='string'&&s.length<900000&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(s);
+const validPhoto=s=>isDrv(s)||(typeof s==='string'&&s.length<900000&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(s));
 const cleanPerson=(o,i)=>({
   id:(String((o&&o.id)||'').replace(/[^\w-]/g,'').slice(0,24))||('s'+Date.now().toString(36)+i),
   name:String((o&&o.name)||'').slice(0,60).trim(),
@@ -3244,7 +3249,7 @@ function holo(p,o={}){
     ?`<div class="holo-img" style="background-image:url('${p.photo}')" role="img" aria-label="Foto ${esc(p.name)}"></div>`
     :`<div class="holo-ini" aria-hidden="true"><span>${esc(initials(p.name||'?'))}</span></div>`;
   // foto lutsinar (PNG/WebP tanpa latar): cropApply menyimpan gambar legap sebagai JPEG dan yang lutsinar sebagai WebP/PNG, jadi jenis fail memberitahu tanpa perlu menyahkod
-  const alpha=!!p.photo&&/^data:image\/(webp|png)/i.test(p.photo);
+  const alpha=!!p.photo&&(/^data:image\/(webp|png)/i.test(p.photo)||/#a$/.test(p.photo));
   return `<div class="holo${alpha?' alpha':''}" data-holo style="--h:${hue}"><div class="holo-in"><div class="holo-bg"><i></i><i></i><i></i></div><i class="holo-gridl"></i>${body}<i class="holo-scan"></i><span class="holo-pt">${pts}</span><i class="holo-glare"></i></div>
     <svg class="holo-hud" viewBox="0 0 200 250" preserveAspectRatio="none" aria-hidden="true"><path style="--bx:1;--by:1" d="M10 36V18a8 8 0 0 1 8-8h18"/><path style="--bx:-1;--by:1" d="M190 36V18a8 8 0 0 0-8-8h-18"/><path style="--bx:1;--by:-1" d="M10 214v18a8 8 0 0 0 8 8h18"/><path style="--bx:-1;--by:-1" d="M190 214v18a8 8 0 0 1-8 8h-18"/></svg>
     <i class="holo-ring"></i></div>`;
@@ -3427,7 +3432,7 @@ function mgAct(a){
   if(k==='down') return mgMove(id,1);
   if(k==='cancel'){mg.edit=null;mg.draft=null;mg.crop=null;return renderMgr()}
   if(k==='pick'){mgSyncDraft();return $('#mgFile').click()}
-  if(k==='recrop'){mgSyncDraft();const im=new Image();im.onload=()=>startCropWith(im);im.src=mg.draft.photo;return}
+  if(k==='recrop'){mgSyncDraft();const im=new Image();if(isDrv(mg.draft.photo))im.crossOrigin='anonymous';im.onload=()=>startCropWith(im);im.onerror=()=>toast('Gambar tak dapat dibuka. Semak internet, atau muat naik gambar baharu.');im.src=mg.draft.photo;return}
   if(k==='rmphoto'){mgSyncDraft();mg.draft.photo='';return renderMgr()}
   if(k==='hue'){mgSyncDraft();mg.draft.hue=+id;return renderMgr()}
   if(k==='cropok') return cropApply();
@@ -4404,7 +4409,7 @@ function ctList(){
     <p class="note-s">Boleh guna gambar (JPG, PNG, WebP) atau PDF (halaman pertama sahaja). Saiz dikecilkan sendiri. Maksimum ${CT_MAXN} sijil. Perubahan terus nampak untuk semua orang.</p>`
     :`<div class="ct-empty"><div>${ic('medal',40,1.4)}</div><b>Belum ada sijil</b><span>Tambah sijil MyIPO atau pengiktirafan. Sijil akan ditunjukkan di bawah laman.</span></div>`);
 }
-const ctUpHTML=d=>d.img?`<img src="${d.img}" alt="Pratonton sijil"><small>${Math.round(d.img.length*.75/1024)} KB · ketik untuk menukar gambar</small>`
+const ctUpHTML=d=>d.img?`<img src="${d.img}" alt="Pratonton sijil"><small>${isDrv(d.img)?'Disimpan di Google Drive':Math.round(d.img.length*.75/1024)+' KB'} · ketik untuk menukar gambar</small>`
   :`${ic('upload',30,1.6)}<b>Muat naik sijil (gambar atau PDF)</b><small>JPG, PNG, WebP atau PDF · seret fail ke sini atau ketik. PDF: halaman pertama ditukar kepada gambar.</small>`;
 function ctForm(){
   const d=ct.draft;
@@ -5002,7 +5007,7 @@ async function pinSubmit(){
   pinBusy=false; f.classList.remove('busy','chk');
   if(ok&&modOpen!=='pass'){sy.pw='';return}   // pengguna menekan Batal semasa menunggu
   pinReset();
-  if(ok){err.textContent='';SFX.play('ok');closeMod();applyRole('admin');return}
+  if(ok){err.textContent='';SFX.play('ok');closeMod();applyRole('admin');if(sy.up&&b64Count())syDirty(true);return}   // gambar lama (base64) dipindahkan ke Drive sekali sahaja
   err.textContent=msg;
   SFX.play('err');
   if(navigator.vibrate) navigator.vibrate(120);
@@ -5815,6 +5820,7 @@ async function syPush(){
   const pw=sy.pw; if(!pw||!sy.api) return;   // kata laluan ditangkap di sini supaya simpanan akhir tetap jalan selepas log keluar
   sy.busy=true; setSyStatus('saving');
   try{
+    await syOffload(pw);
     do{
       sy.again=false; sy.dirty=false;
       const r=await syPost({action:'save',password:pw,rev:sy.rev==null?0:sy.rev,data:syncSnapshot()});
@@ -5840,6 +5846,30 @@ async function syPush(){
     sy.dirty=true; setSyStatus('offline');
     toast('Tak dapat sambung ke pelayan. Perubahan belum disimpan di sana.',{label:'Cuba lagi',fn:()=>syDirty(true)});
   }finally{sy.busy=false}
+}
+/* Pindahkan gambar base64 (warga, penyelaras, sijil) ke Drive sebelum simpan supaya data kongsi kekal kecil (dahulu ~3.4 MB, lambat dibuka).
+   Guna muat naik galeri yang sedia ada di pelayan (action 'up'), jadi Code.gs tidak perlu dikemas kini. Gagal = kekal base64 dan dicuba lagi pada simpanan seterusnya. */
+const b64Count=()=>crew.filter(p=>isB64Img(p.photo)).length+Object.values(coordOv).filter(c=>isB64Img(c.photo)).length+CERTS.filter(c=>isB64Img(c.img)).length;
+async function drvUp(url,name,pw){
+  const m=/^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/.exec(url); if(!m) return null;
+  const im=new Image(); im.src=url; try{await im.decode()}catch(e){return null}
+  const r=await syPost({action:'up',password:pw,name,mime:m[1],data:m[2]});
+  if(r&&(r.error==='auth'||r.error==='locked')) throw new Error('auth');
+  if(!r||!r.ok||!r.id||r.shared===false) return null;   // tidak dikongsi umum = guru lain tak nampak; kekalkan base64
+  return 'https://lh3.googleusercontent.com/d/'+r.id+'=w'+Math.max(10,Math.min(1600,im.naturalWidth||480))+'-rw'+(m[1]==='image/jpeg'?'':'#a');
+}
+async function syOffload(pw){
+  if(!sy.up||!b64Count()) return;
+  const total=b64Count(); let n=0;
+  if(total>2) toast('Memindahkan '+total+' gambar ke Google Drive supaya ORBIT lebih laju dibuka. Biarkan ORBIT terbuka sekejap.');
+  const run=async(get,set,name)=>{const u=get(); if(!isB64Img(u)) return; try{const v=await drvUp(u,name,pw); if(v&&get()===u){set(v);n++}}catch(e){if(e.message==='auth') throw e}};
+  try{
+    for(const p of crew.slice()) await run(()=>p.photo,v=>{p.photo=v},'warga-'+p.id);
+    for(const id of Object.keys(coordOv)){const c=coordOv[id]; await run(()=>c.photo,v=>{c.photo=v},'penyelaras-'+id)}
+    for(const c of CERTS.slice()) await run(()=>c.img,v=>{c.img=v},'sijil-'+c.id);
+  }catch(e){/* PIN tamat: simpanan di bawah akan melaporkannya */}
+  if(n){sy.mute=true; try{saveCrew(); saveCoords(); saveCerts()}finally{sy.mute=false}}
+  if(total>2) toast(n===total?'Semua '+n+' gambar sudah dipindahkan ke Google Drive.':n+' daripada '+total+' gambar dipindahkan. Baki akan dicuba lagi pada simpanan seterusnya.');
 }
 let syFirst=Promise.resolve();
 /* tunggu data pelayan sebelum intro tamat: pengguna yang pernah menyegerak sudah ada salinan setempat (tunggu sekejap sahaja, tidak tersangkut di 100%);
