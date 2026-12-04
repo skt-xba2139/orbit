@@ -3941,7 +3941,7 @@ function runLaunch(a){
   $('#lIc').innerHTML=`<span class="mt" style="--h:${c.hue}">${ic(a.ico,54,1.5)}</span>`;
   $('#lIc svg.i').classList.add('play');
   $('#lName').textContent=a.name;
-  $('#lFoot').textContent=a.url?'Membuka '+new URL(a.url).host:'Pautan belum ditetapkan';
+  $('#lFoot').textContent=a.url?(EMBED_LOCAL[a.id]?'Dibuka dalam ORBIT':'Membuka '+new URL(a.url).host):'Pautan belum ditetapkan';
   const arc=$('#lcArc'),head=$('#lcHead'),st=$('#lSt'),pc=$('#lPct');
   arc.style.strokeDashoffset=100; head.setAttribute('cx',120); head.setAttribute('cy',16);
   pc.textContent='0%'; st.textContent='Menyambung…';
