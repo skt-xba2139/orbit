@@ -765,8 +765,13 @@ footer .mono{color:var(--dim)}
 .ft-n{font:600 10.5px var(--f-m);font-style:normal;padding:1px 7px;border-radius:99px;color:#2a1c00;background:linear-gradient(135deg,#ffe29a,#ffb86b)}
 .ft-n:empty{display:none}
 .mod.cert{width:min(1120px,calc(100% - 20px));height:min(790px,calc(100% - 20px));max-height:none}
-.mod.emb{width:min(1360px,calc(100% - 20px));height:calc(100% - 20px)}
-.emb-b{position:relative;flex:1;min-height:0;margin:0 14px 14px;border-radius:16px;overflow:hidden;background:#0a0b14}
+/* Bingkai kaca ringan: tiada backdrop-filter (mahal bila ada animasi di belakang). Kesan kaca dibuat dengan kecerunan statik, garis cahaya dan bayang. */
+.mod.emb{width:min(var(--embw,1360px),calc(100% - 20px));height:calc(100% - 20px);-webkit-backdrop-filter:none;backdrop-filter:none;
+  background:radial-gradient(120% 60% at 10% 0%,hsl(var(--ah) 90% 64%/.20),transparent 62%),radial-gradient(80% 55% at 100% 100%,hsl(var(--ah) 80% 58%/.12),transparent 64%),linear-gradient(180deg,rgba(38,40,78,.84),rgba(13,14,32,.92));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 0 0 1px rgba(255,255,255,.05),0 40px 90px -30px rgba(0,0,0,.92)}
+body:has(#emb:not([hidden])) .scrim{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(2,3,9,.78)}
+.emb-b{position:relative;flex:1;min-height:0;margin:0 14px 14px;border-radius:18px;overflow:hidden;background:#0a0b14;box-shadow:0 0 0 1px rgba(255,255,255,.09),0 0 0 6px rgba(255,255,255,.03),0 18px 40px -18px rgba(0,0,0,.8)}
+.emb-b::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),inset 0 1px 0 rgba(255,255,255,.2);pointer-events:none;z-index:2}
 .emb-b iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent}
 .emb-ld{position:absolute;inset:0;display:grid;place-items:center;margin:0;color:#8b90b0;font-size:12px;z-index:1;pointer-events:none}
 .ct-hd{display:grid;gap:5px;min-width:0}
@@ -3066,12 +3071,13 @@ function applyCats(o){
 
 /* buka pautan sebenar selepas animasi pembukaan */
 /* Benam dalam ORBIT. LOKAL: halaman yang dihoskan bersama ORBIT (pantas, tiada Google Sites di tengah). Looker Studio sengaja tidak dibenam: lambat dan perlu log masuk Google. */
-const EMBED_LOCAL={logiq:'apps/logiq.html'};
-function embedUrl(a){return EMBED_LOCAL[a.id]?new URL(EMBED_LOCAL[a.id],location.href).href:''}
+const EMBED_LOCAL={logiq:{u:'apps/logiq.html',w:940}};   // w = lebar tetingkap (px); tanpa w ikut lebar penuh
+function embedUrl(a){return EMBED_LOCAL[a.id]?new URL(EMBED_LOCAL[a.id].u,location.href).href:''}
 function openEmbed(a,eu){
   const fr=$('#embFr'),ld=$('#embLd');
   $('#embTitle').textContent=a.name; $('#embOut').href=eu;
   fr.title=a.name; ld.textContent='Memuatkan '+a.name+'…';
+  $('#emb').style.setProperty('--embw',(EMBED_LOCAL[a.id].w||1360)+'px');
   fr.onload=()=>{ld.textContent=''};
   fr.src=eu;
   openMod('emb');
