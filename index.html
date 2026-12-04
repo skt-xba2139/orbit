@@ -766,9 +766,9 @@ footer .mono{color:var(--dim)}
 .ft-n:empty{display:none}
 .mod.cert{width:min(1120px,calc(100% - 20px));height:min(790px,calc(100% - 20px));max-height:none}
 .mod.emb{width:min(1360px,calc(100% - 20px));height:calc(100% - 20px)}
-.emb-b{position:relative;flex:1;min-height:0;margin:0 14px 14px;border-radius:16px;overflow:hidden;background:#fff}
+.emb-b{position:relative;flex:1;min-height:0;margin:0 14px 14px;border-radius:16px;overflow:hidden;background:#0a0b14}
 .emb-b iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent}
-.emb-ld{position:absolute;inset:0;display:grid;place-items:center;margin:0;color:#4a4f6a;font-size:12px;z-index:1;pointer-events:none}
+.emb-ld{position:absolute;inset:0;display:grid;place-items:center;margin:0;color:#8b90b0;font-size:12px;z-index:1;pointer-events:none}
 .ct-hd{display:grid;gap:5px;min-width:0}
 .ct-hd .mono{font-size:10.5px;color:var(--dim)}
 .ct-hb{margin:0 10px 0 auto;display:flex;gap:8px}
@@ -2062,7 +2062,7 @@ body{min-height:100vh;min-height:100dvh}   /* 100vh iOS termasuk ruang bar alama
 
 <div class="glass mod cert emb" id="emb" role="dialog" aria-modal="true" aria-labelledby="embTitle" hidden>
   <div class="sh-h"><div class="ct-hd"><h2 id="embTitle">Aplikasi</h2><span class="mono">Dibuka dalam ORBIT</span></div><div class="ct-hb"><a class="btn" id="embOut" href="#" target="_blank" rel="noopener noreferrer">Buka di tab baharu</a></div><button class="xbtn" data-close-mod data-focus aria-label="Tutup"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  <div class="emb-b" id="embBody"><p class="emb-ld mono" id="embLd">Memuatkan…</p><iframe id="embFr" title="Aplikasi" referrerpolicy="no-referrer" allow="fullscreen" loading="eager"></iframe></div>
+  <div class="emb-b" id="embBody"><p class="emb-ld mono" id="embLd">Memuatkan…</p><iframe id="embFr" title="Aplikasi" referrerpolicy="no-referrer" allow="fullscreen; clipboard-write" loading="eager"></iframe></div>
 </div>
 
 <div class="glass mod mid" id="ann" role="dialog" aria-modal="true" aria-labelledby="anTitle" hidden>
@@ -3065,18 +3065,12 @@ function applyCats(o){
 }
 
 /* buka pautan sebenar selepas animasi pembukaan */
-/* Benam dalam ORBIT: hanya aplikasi dalam senarai ini, dan hanya laporan Looker Studio. Yang lain tetap dibuka di tab baharu. */
-const EMBED_IDS=new Set(['hadir']);
-function embedUrl(a){
-  if(!EMBED_IDS.has(a.id)) return '';
-  try{const x=new URL(a.url);
-    if(x.protocol==='https:'&&/^(datastudio|lookerstudio)\.google\.com$/.test(x.hostname)&&/^\/reporting\//.test(x.pathname)){x.pathname='/embed'+x.pathname;return x.href}
-  }catch(e){}
-  return '';
-}
+/* Benam dalam ORBIT. LOKAL: halaman yang dihoskan bersama ORBIT (pantas, tiada Google Sites di tengah). Looker Studio sengaja tidak dibenam: lambat dan perlu log masuk Google. */
+const EMBED_LOCAL={logiq:'apps/logiq.html'};
+function embedUrl(a){return EMBED_LOCAL[a.id]?new URL(EMBED_LOCAL[a.id],location.href).href:''}
 function openEmbed(a,eu){
   const fr=$('#embFr'),ld=$('#embLd');
-  $('#embTitle').textContent=a.name; $('#embOut').href=a.url;
+  $('#embTitle').textContent=a.name; $('#embOut').href=eu;
   fr.title=a.name; ld.textContent='Memuatkan '+a.name+'…';
   fr.onload=()=>{ld.textContent=''};
   fr.src=eu;
