@@ -765,15 +765,6 @@ footer .mono{color:var(--dim)}
 .ft-n{font:600 10.5px var(--f-m);font-style:normal;padding:1px 7px;border-radius:99px;color:#2a1c00;background:linear-gradient(135deg,#ffe29a,#ffb86b)}
 .ft-n:empty{display:none}
 .mod.cert{width:min(1120px,calc(100% - 20px));height:min(790px,calc(100% - 20px));max-height:none}
-/* Bingkai kaca ringan: tiada backdrop-filter (mahal bila ada animasi di belakang). Kesan kaca dibuat dengan kecerunan statik, garis cahaya dan bayang. */
-.mod.emb{width:min(var(--embw,1360px),calc(100% - 20px));height:calc(100% - 20px);-webkit-backdrop-filter:none;backdrop-filter:none;
-  background:radial-gradient(120% 60% at 10% 0%,hsl(var(--ah) 90% 64%/.20),transparent 62%),radial-gradient(80% 55% at 100% 100%,hsl(var(--ah) 80% 58%/.12),transparent 64%),linear-gradient(180deg,rgba(38,40,78,.84),rgba(13,14,32,.92));
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 0 0 1px rgba(255,255,255,.05),0 40px 90px -30px rgba(0,0,0,.92)}
-body:has(#emb:not([hidden])) .scrim{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(2,3,9,.78)}
-.emb-b{position:relative;flex:1;min-height:0;margin:0 14px 14px;border-radius:18px;overflow:hidden;background:#0a0b14;box-shadow:0 0 0 1px rgba(255,255,255,.09),0 0 0 6px rgba(255,255,255,.03),0 18px 40px -18px rgba(0,0,0,.8)}
-.emb-b::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),inset 0 1px 0 rgba(255,255,255,.2);pointer-events:none;z-index:2}
-.emb-b iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent}
-.emb-ld{position:absolute;inset:0;display:grid;place-items:center;margin:0;color:#8b90b0;font-size:12px;z-index:1;pointer-events:none}
 .ct-hd{display:grid;gap:5px;min-width:0}
 .ct-hd .mono{font-size:10.5px;color:var(--dim)}
 .ct-hb{margin:0 10px 0 auto;display:flex;gap:8px}
@@ -2065,11 +2056,6 @@ body{min-height:100vh;min-height:100dvh}   /* 100vh iOS termasuk ruang bar alama
   <div class="gv-strip" id="gvStrip" role="tablist" aria-label="Senarai foto"></div>
 </div>
 
-<div class="glass mod cert emb" id="emb" role="dialog" aria-modal="true" aria-labelledby="embTitle" hidden>
-  <div class="sh-h"><div class="ct-hd"><h2 id="embTitle">Aplikasi</h2><span class="mono">Dibuka dalam ORBIT</span></div><div class="ct-hb"><a class="btn" id="embOut" href="#" target="_blank" rel="noopener noreferrer">Buka di tab baharu</a></div><button class="xbtn" data-close-mod data-focus aria-label="Tutup"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  <div class="emb-b" id="embBody"><p class="emb-ld mono" id="embLd">Memuatkan…</p><iframe id="embFr" title="Aplikasi" referrerpolicy="no-referrer" allow="fullscreen; clipboard-write" loading="eager"></iframe></div>
-</div>
-
 <div class="glass mod mid" id="ann" role="dialog" aria-modal="true" aria-labelledby="anTitle" hidden>
   <div class="sh-h"><h2 id="anTitle">Pengumuman</h2><button class="xbtn" data-close-mod data-focus aria-label="Tutup"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="sh-b" id="anBody"></div>
@@ -3070,18 +3056,6 @@ function applyCats(o){
 }
 
 /* buka pautan sebenar selepas animasi pembukaan */
-/* Benam dalam ORBIT. LOKAL: halaman yang dihoskan bersama ORBIT (pantas, tiada Google Sites di tengah). Looker Studio sengaja tidak dibenam: lambat dan perlu log masuk Google. */
-const EMBED_LOCAL={logiq:{u:'apps/logiq.html',w:940}};   // w = lebar tetingkap (px); tanpa w ikut lebar penuh
-function embedUrl(a){return EMBED_LOCAL[a.id]?new URL(EMBED_LOCAL[a.id].u,location.href).href:''}
-function openEmbed(a,eu){
-  const fr=$('#embFr'),ld=$('#embLd');
-  $('#embTitle').textContent=a.name; $('#embOut').href=eu;
-  fr.title=a.name; ld.textContent='Memuatkan '+a.name+'…';
-  $('#emb').style.setProperty('--embw',(EMBED_LOCAL[a.id].w||1360)+'px');
-  fr.onload=()=>{ld.textContent=''};
-  fr.src=eu;
-  openMod('emb');
-}
 function openLink(a){
   if(!a.url){
     const adm=state.role==='admin';
@@ -3089,7 +3063,6 @@ function openLink(a){
     return;
   }
   if(a.nt===false){location.href=a.url;return}
-  const eu=embedUrl(a); if(eu){openEmbed(a,eu);return}
   const w=window.open(a.url,'_blank');
   if(w){try{w.opener=null}catch(e){}}
   else toast('Pelayar tak benarkan tab baharu dibuka.',{label:'Buka pautan',fn:()=>window.open(a.url,'_blank')});
@@ -3947,7 +3920,7 @@ function runLaunch(a){
   $('#lIc').innerHTML=`<span class="mt" style="--h:${c.hue}">${ic(a.ico,54,1.5)}</span>`;
   $('#lIc svg.i').classList.add('play');
   $('#lName').textContent=a.name;
-  $('#lFoot').textContent=a.url?(EMBED_LOCAL[a.id]?'Dibuka dalam ORBIT':'Membuka '+new URL(a.url).host):'Pautan belum ditetapkan';
+  $('#lFoot').textContent=a.url?'Membuka '+new URL(a.url).host:'Pautan belum ditetapkan';
   const arc=$('#lcArc'),head=$('#lcHead'),st=$('#lSt'),pc=$('#lPct');
   arc.style.strokeDashoffset=100; head.setAttribute('cx',120); head.setAttribute('cy',16);
   pc.textContent='0%'; st.textContent='Menyambung…';
@@ -4157,7 +4130,6 @@ function openMod(id){
 }
 function closeMod(keep){
   if(!modOpen) return;
-  if(modOpen==='emb'){const f=$('#embFr'); f.onload=null; f.src='about:blank'}
   if(modOpen==='gal') galLeave();   // tutup penonton dan buang muat naik yang belum disimpan
   $('#'+modOpen).hidden=true; modOpen=null;
   if(!keep){$('#scrim').hidden=true;document.body.style.overflow='';if(modPrev&&document.contains(modPrev))modPrev.focus()}
